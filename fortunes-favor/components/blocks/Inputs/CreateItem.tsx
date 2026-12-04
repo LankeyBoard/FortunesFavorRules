@@ -241,7 +241,7 @@ const CreateItem = ({
                 </>)}
             {showEffectsInput && (
               <div>
-                <h3>Effect</h3>
+                <h3>New Effect</h3>
                 <div className="flex flex-wrap items-center gap-2 w-full bg-slate-200 dark:bg-slate-800 rounded p-2">
                   <DropdownField
                     name="Effect Target"
@@ -403,7 +403,7 @@ const CreateItem = ({
               buttonType={ButtonType.default}
               color="green"
               type="submit"
-              disabled={!newItemTitle || !newItemText || !defaultPrice || (hasUses && !itemUses?.max)}
+              disabled={!newItemTitle || !newItemText || defaultPrice < 0 || (hasUses && !itemUses?.max)}
               onClick={() => {
                 if (itemType === ItemType.SHOP_ITEM) {
                   const newItem: ShopItem = new ShopItem(
