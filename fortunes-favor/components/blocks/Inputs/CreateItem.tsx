@@ -403,7 +403,7 @@ const CreateItem = ({
               buttonType={ButtonType.default}
               color="green"
               type="submit"
-              disabled={!newItemTitle || !newItemText || defaultPrice < 0 || (hasUses && !itemUses?.max)}
+              disabled={!newItemTitle || !newItemText || (itemType === ItemType.SHOP_ITEM && (!defaultPrice || defaultPrice < 0)) || (hasUses && !itemUses?.max)}
               onClick={() => {
                 if (itemType === ItemType.SHOP_ITEM) {
                   const newItem: ShopItem = new ShopItem(
