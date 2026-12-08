@@ -162,6 +162,13 @@ const TrimItemForGraphQL = (item: ShopItem, isInStock: boolean) => {
     trimmedUses.rechargeOn = rechargeOn || trimmedUses.rechargeOn;
     trimmedItem.uses = trimmedUses;
   }
+  if (trimmedItem.effects) {
+    const trimmedEffects = trimmedItem.effects;
+    trimmedEffects.forEach((effect) => {
+      delete effect.__typename;
+    });
+    trimmedItem.effects = trimmedEffects;
+  }
   const rarity = findEnumKey(trimmedItem.rarity, Rarity) ?? Rarity.COMMON;
   if (!rarity)
     console.warn("Rarity not found for item, set to common", trimmedItem);
